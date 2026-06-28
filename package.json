@@ -1,0 +1,21 @@
+{
+  "name": "fleet-management-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-driven Fleet Management Application with Jira and Claude Code automation",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend && npm install --prefix playwright && npm install --prefix jira && npm install --prefix scripts",
+    "build:backend": "npm run build --prefix backend",
+    "build:frontend": "npm run build --prefix frontend",
+    "build:jira": "npm run build --prefix jira",
+    "build": "npm run build:backend && npm run build:frontend && npm run build:jira",
+    "lint:backend": "npm run lint --prefix backend",
+    "lint:frontend": "npm run lint --prefix frontend",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "test": "npm run test --prefix playwright",
+    "workflow:test": "node scripts/workflow.js test",
+    "workflow:report": "node scripts/workflow.js report"
+  }
+}
