@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.env
+*.db
+playwright-report/
+test-results/
+reports/*
+!reports/.gitkeep
+screenshots/*
+!screenshots/.gitkeep
+*.log
+.DS_Store
