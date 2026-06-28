@@ -1,0 +1,13 @@
+{
+  "name": "fleet-automation-scripts",
+  "version": "1.0.0",
+  "description": "Claude Code automation workflow: run app, run tests, self-fix once, report to Jira",
+  "main": "workflow.js",
+  "scripts": {
+    "workflow": "node workflow.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
