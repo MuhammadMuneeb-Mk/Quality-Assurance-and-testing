@@ -1,0 +1,18 @@
+{
+  "name": "fleet-playwright",
+  "version": "1.0.0",
+  "description": "Playwright automation suite for the Fleet Management Application",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report ../reports/html"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "typescript": "^6.0.3"
+  }
+}
