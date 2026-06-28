@@ -29,11 +29,12 @@ async function request<T>(
     throw new Error(`Jira API request to ${endpoint} failed with status ${res.status}: ${text}`);
   }
 
-  if (res.status === 204) {
+  const text = await res.text();
+  if (!text) {
     return undefined as T;
   }
 
-  return (await res.json()) as T;
+  return JSON.parse(text) as T;
 }
 
 export const jiraClient = {
