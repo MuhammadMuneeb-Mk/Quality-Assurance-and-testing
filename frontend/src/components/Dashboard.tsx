@@ -1,5 +1,6 @@
 import type { DashboardStats } from '../types/vehicle';
 import { StatCard } from './StatCard';
+import { TruckIcon, CheckCircleIcon, WrenchIcon, AlertIcon } from './icons';
 
 interface DashboardProps {
   stats: DashboardStats;
@@ -7,11 +8,16 @@ interface DashboardProps {
 
 export function Dashboard({ stats }: DashboardProps) {
   return (
-    <div data-testid="dashboard" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <StatCard label="Total Vehicles" value={stats.total} accent="text-slate-900" />
-      <StatCard label="Available" value={stats.available} accent="text-emerald-600" />
-      <StatCard label="In Service" value={stats.inService} accent="text-amber-600" />
-      <StatCard label="Under Maintenance" value={stats.underMaintenance} accent="text-rose-600" />
+    <div data-testid="dashboard" className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+      <StatCard label="Total Vehicles" value={stats.total} tone="slate" icon={<TruckIcon />} />
+      <StatCard label="Available" value={stats.available} tone="emerald" icon={<CheckCircleIcon />} />
+      <StatCard label="In Service" value={stats.inService} tone="amber" icon={<WrenchIcon />} />
+      <StatCard
+        label="Under Maintenance"
+        value={stats.underMaintenance}
+        tone="rose"
+        icon={<AlertIcon />}
+      />
     </div>
   );
 }
