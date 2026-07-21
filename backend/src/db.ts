@@ -34,6 +34,19 @@ export function initSchema(): void {
       status TEXT NOT NULL,
       lastUpdated TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS trips (
+      id TEXT PRIMARY KEY,
+      vehicleId TEXT NOT NULL REFERENCES vehicles(id) ON DELETE CASCADE,
+      driverName TEXT NOT NULL,
+      originCity TEXT NOT NULL,
+      destinationCity TEXT NOT NULL,
+      distanceKm REAL,
+      status TEXT NOT NULL DEFAULT 'Planned',
+      scheduledAt TEXT NOT NULL,
+      completedAt TEXT,
+      createdAt TEXT NOT NULL
+    );
   `);
   logger.info('Database schema initialized', { dbPath });
 }

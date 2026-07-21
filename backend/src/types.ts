@@ -43,3 +43,38 @@ export interface VehicleQueryFilters {
   search?: string;
   status?: VehicleStatus;
 }
+
+export const TRIP_STATUSES = ['Planned', 'In Progress', 'Completed', 'Cancelled'] as const;
+export type TripStatus = (typeof TRIP_STATUSES)[number];
+
+export interface Trip {
+  id: string;
+  vehicleId: string;
+  vehicleName: string;
+  vehicleType: VehicleType;
+  driverName: string;
+  originCity: string;
+  destinationCity: string;
+  distanceKm: number | null;
+  status: TripStatus;
+  scheduledAt: string;
+  completedAt: string | null;
+  createdAt: string;
+}
+
+export interface CreateTripInput {
+  vehicleId: string;
+  driverName: string;
+  originCity: string;
+  destinationCity: string;
+  distanceKm?: number | null;
+  status?: TripStatus;
+  scheduledAt: string;
+}
+
+export interface UpdateTripInput {
+  status?: TripStatus;
+  completedAt?: string | null;
+  driverName?: string;
+  distanceKm?: number | null;
+}
